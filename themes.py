@@ -57,20 +57,6 @@ THEME_GROUPS = [
         "Halloween": "halloween",
     }),
 ]
-# Not in use:
-#   "Remix": "remix",
-#   "Banana": "banana",
-#   "Icey": "morph",
-#   "Ocean": "superhero",
-#   "Mint Crocant": "minty",
-#   "Carrot": "carrot",
-#   "Cosmos": "cosmo",
-#   "Green goblin": "greengoblin",
-#   "Light Bee": "lightbee",
-#   "Dark Bee": "darkbee",
-#   "Bed Rock": "bedrock",
-#   "Retro": "retro",
-#   "Red Revolution": "redrevolution",
 
 # Every theme as one {shown name: ttkbootstrap theme}, in the list's order.
 themes = {name: theme for _heading, group in THEME_GROUPS for name, theme in group.items()}
@@ -193,6 +179,7 @@ def get_highlighted_color(selected_theme):
         
     }.get(selected_theme, "#A8FFA8")
 
+#not in use in this project
 def random_theme(current):
     """pick a random theme to use from startup"""
     choices = [name for heading, group in THEME_GROUPS if heading != "themegroup_seasonal"
