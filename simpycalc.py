@@ -38,9 +38,10 @@ class CalculatorWindow:
         self.text_var = None    # tk.StringVar: the entry's text; changing it updates the preview
         self.key_styles = set() # the Calc.* button styles; a theme change forgets their font
         self.keypad = None
+        
         #self.theme = "japanese_indigo"
         #tb.theme_use("bootstrap-dark") 
-
+    
     def open(self):
         #app = self.app
         
@@ -53,11 +54,14 @@ class CalculatorWindow:
         calculator_win = self.window
         self.window = tb.Window(theme="japaneseindigo-light")
         self.window.title("ToDoCalc")
+        
         #self.window.iconbitmap(resource_path("app.ico"))
         
         self.build()
         self.fit_minsize()
         #app.register_text_refresher(self.window, self.refresh)
+        self.window.protocol("WM_DELETE_WINDOW", self.quit_app)
+        self.window.mainloop()
 
     def build(self):
         """History, entry, preview and keypad, top to bottom."""
@@ -104,7 +108,7 @@ class CalculatorWindow:
             self.keypad.grid_columnconfigure(c, weight=1, uniform="keys")
 
         self.apply_styles()
-        self.window.mainloop()
+        
 
     def apply_styles(self):
         """Keypad font and readable colours for any theme (again after a theme change).
@@ -224,6 +228,13 @@ class CalculatorWindow:
             return
                                     #f"≈ {approx}"
         self.preview.configure(text=f"= {approx}", bootstyle="primary")
+
+    def quit_app(self):
+        self.window.destroy()
+        
+    
+
+    
 
 if __name__ == "__main__":
     calc = CalculatorWindow()
