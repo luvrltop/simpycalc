@@ -1,10 +1,10 @@
 """ToDoCalc: a calculator window. The math is in app/features/calculator_engine.py."""
 import tkinter as tk
-import theming.brand #custom themes
+from theming import brand #custom themes
 import ttkbootstrap as tb
+from core.paths import resource_path
 
-
-from themes import blend, readable_text
+from theming.themes import blend, readable_text
 import simpycalc_engine
 KEYS = [
     ["7", "8", "9", "÷", "√", "x^2", "E", "exp", "C", "DEL"],
@@ -55,7 +55,7 @@ class CalculatorWindow:
         self.window = tb.Window(theme="japaneseindigo-light")
         self.window.title("ToDoCalc")
         
-        #self.window.iconbitmap(resource_path("app.ico"))
+        self.window.iconbitmap(resource_path("simpycalc_icon.ico"))
         
         self.build()
         self.fit_minsize()

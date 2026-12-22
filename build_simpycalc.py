@@ -15,6 +15,7 @@ def package_app():
         "--noconfirm",
         "--onedir",
         "--windowed",
+        "--icon=assets/simpycalc_icon.ico",
         "--name=SimpyCalc",
         f"--distpath={PROJECT_DIR / 'dist'}",
         f"--workpath={PROJECT_DIR / 'build'}",
