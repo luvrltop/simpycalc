@@ -1,7 +1,7 @@
 """SimpyCalc's math: text in, result out. No GUI here, so any window can use it."""
 import ast
-import math
 
+import mpmath
 import sympy as sp
 from sympy.parsing.sympy_parser import (convert_xor, implicit_multiplication_application,
                                         standard_transformations, stringify_expr)
@@ -13,18 +13,37 @@ TRANSFORMS = standard_transformations + (implicit_multiplication_application, co
 
 # What the buttons write -> what SymPy understands.
 REPLACEMENTS = {"√": "sqrt ", "π": "pi", "×": "*", "÷": "/", "−": "-", ";": ","}
-MAX_DIGITS = 4_000       # longer exact results freeze the window or can't be printed
+# Longer exact results freeze the window or can't be printed, so they are calculated approximately.
+MAX_DIGITS = 4_000
 MAX_FACTORIAL = 1_300
+PRECISION = 30           # digits kept in an approximate result
+# Past these even an approximate result is refused.
+MAX_EXPONENT = 10**12
+MAX_APPROX_FACTORIAL = 10**10
 
 
 def safe_pow(base, exponent):
-    """base ** exponent, but refuses results that are too long to calculate."""
+    """base ** exponent: exact while it's short enough, otherwise approximate."""
     base, exponent = sp.sympify(base), sp.sympify(exponent)
-    if base.is_Rational and exponent.is_Rational:
-        size = max(abs(base.p), base.q)
-        if size > 1 and abs(exponent) * math.log10(size) > MAX_DIGITS:
+    if base.is_number and exponent.is_number and base.is_real and exponent.is_real and base != 0:
+        size = max(abs(base.p), base.q) if base.is_Rational else abs(base)
+        digits = abs(exponent * sp.log(size, 10).evalf())
+        if digits > MAX_EXPONENT:
             raise ValueError("Result too large")
+        if digits > MAX_DIGITS:
+            return base.evalf(PRECISION) ** exponent
     return base ** exponent
+
+
+def big_factorial(n):
+    """n!: exact while it's short enough, otherwise approximate."""
+    n = sp.sympify(n)
+    if n.is_number and n > MAX_FACTORIAL:
+        if n > MAX_APPROX_FACTORIAL:
+            raise ValueError("Result too large")
+        with mpmath.workdps(PRECISION):
+            return sp.Float(mpmath.factorial(n), PRECISION)
+    return sp.factorial(n)
 
 
 def limited(function):
@@ -37,19 +56,42 @@ def limited(function):
     return wrapper
 
 
+def check_digits(value):
+    """Refuse an approximate number so big that its last digits, even the ones, are unknown."""
+    value = sp.sympify(value)
+    if value.is_number and value.has(sp.Float) and abs(value) > 10**PRECISION:
+        raise ValueError("Not accurate enough")
+    return value
+
+
+def safe_mod(a, b):
+    """a % b, but refuses inaccurate numbers: the remainder would be wrong."""
+    return check_digits(a) % check_digits(b)
+
+
+def accurate(function):
+    """The same function, but it refuses inaccurate numbers: wrong result, or the window freezes."""
+    def wrapper(x):
+        return function(check_digits(x))
+    return wrapper
+
+
 class _SafePowers(ast.NodeTransformer):
-    """Turns every a ** b into safe_pow(a, b)."""
+    """Turns every a ** b into safe_pow(a, b) and a % b into safe_mod(a, b)."""
 
     def visit_BinOp(self, node):
         self.generic_visit(node)
-        if isinstance(node.op, ast.Pow):
-            return ast.Call(ast.Name("safe_pow", ast.Load()), [node.left, node.right], [])
+        name = {ast.Pow: "safe_pow", ast.Mod: "safe_mod"}.get(type(node.op))
+        if name:
+            return ast.Call(ast.Name(name, ast.Load()), [node.left, node.right], [])
         return node
 
 
 NAMES = {"ln": sp.log, "log10": lambda x: sp.log(x, 10),
-         "factorial": limited(sp.factorial),
-         "factorial2": limited(sp.factorial2), "safe_pow": safe_pow}
+         "factorial": big_factorial,
+         "factorial2": limited(sp.factorial2), "safe_pow": safe_pow, "safe_mod": safe_mod}
+for _name in ("sin", "cos", "tan", "exp", "sinh", "cosh", "tanh", "gamma"):
+    NAMES[_name] = accurate(getattr(sp, _name))
 SYMPY_NAMES = {}
 exec("from sympy import *", SYMPY_NAMES)
 
@@ -77,4 +119,4 @@ def calculate(text, ans=0):
 if __name__ == "__main__":
     # Try it in the terminal: python simpycalc_engine.py
     while True:
-        print(calculate(input("> ")))
+        print(calculate(input("> ")))

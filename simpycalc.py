@@ -197,7 +197,7 @@ class CalculatorWindow:
             self.ans = exact
         self.past.append(text)
 
-        if isinstance(exact, list) or exact.is_Integer:
+        if isinstance(exact, list) or (exact.is_Integer and abs(exact) < 10**30):
             result = f"= {exact}"
         else:
             #result = f"= {exact} ≈ {approx}"
