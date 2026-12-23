@@ -52,7 +52,7 @@ class CalculatorWindow:
         #log_action("Calculator opened")
         #self.window = tk.Toplevel(app.root)
         calculator_win = self.window
-        self.window = tb.Window(theme="japaneseindigo-light")
+        self.window = tb.Window(theme="gruvbox-dark")
         self.window.title("ToDoCalc")
         
         self.window.iconbitmap(resource_path("simpycalc_icon.ico"))
@@ -125,7 +125,9 @@ class CalculatorWindow:
                 style.configure(name, foreground=colors.fg, bordercolor=edge, darkcolor=edge, lightcolor=edge)
             else:
                 color_name = name.split(".")[1]           # "primary", "secondary" or "success"
-                style.configure(name, foreground=readable_text(colors.get(color_name)))
+                color = colors.get(color_name)
+                if color is not None:
+                    style.configure(name, foreground=readable_text(color))
         panel = blend(colors.bg, colors.fg, 0.06)
         self.history.configure(background=panel, foreground=colors.fg,
                             highlightthickness=2, highlightbackground=edge, highlightcolor=edge)
@@ -151,7 +153,7 @@ class CalculatorWindow:
         if key in OPERATORS:
             return "danger"
         if key.isdigit() or key == ".":
-            return "primary"
+            return "primary"#"primary"
         return "primary-outline"
 
 
