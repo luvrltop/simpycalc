@@ -6,6 +6,9 @@ from core.paths import resource_path
 
 from theming.themes import blend, readable_text
 import simpycalc_engine
+
+VERSION = "v1.0.1"
+
 KEYS = [
     ["7", "8", "9", "÷", "√", "x^2", "*10^x", "exp", "C", "DEL"],
     ["4", "5", "6", "x", "x^y", "root", "ln", "log10", "π", "ans"],
@@ -41,7 +44,7 @@ class CalculatorWindow:
     def open(self):
 
         self.window = tb.Window(theme="groove-light")
-        self.window.title("SimPyCalc")
+        self.window.title(f"SimPyCalc - {VERSION}")
         
         self.window.iconbitmap(resource_path("simpycalc_icon.ico"))
         
@@ -123,7 +126,7 @@ class CalculatorWindow:
         self.window.update_idletasks()
         self.window.minsize(self.window.winfo_reqwidth(), self.window.winfo_reqheight())
 
-
+# for possible theme changing function
 #    def refresh(self):
 #        """After a theme, font or language change."""
 #        self.apply_styles()
