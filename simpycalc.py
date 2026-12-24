@@ -1,13 +1,13 @@
-"""ToDoCalc: a calculator window. The math is in app/features/calculator_engine.py."""
 import tkinter as tk
 from theming import brand #custom themes
+from theming.title_bar_color import color_titlebar
 import ttkbootstrap as tb
 from core.paths import resource_path
 
 from theming.themes import blend, readable_text
 import simpycalc_engine
 KEYS = [
-    ["7", "8", "9", "÷", "√", "x^2", "E", "exp", "C", "DEL"],
+    ["7", "8", "9", "÷", "√", "x^2", "*10^x", "exp", "C", "DEL"],
     ["4", "5", "6", "x", "x^y", "root", "ln", "log10", "π", "ans"],
     ["1", "2", "3", "-", "sin", "asin", "cos", "acos", "(", ")"],
     ["0", ".", "=", "+", "tan", "atan", "mod", ";", "%", "!"],
@@ -15,7 +15,7 @@ KEYS = [
 # What a key types into the entry, when it isn't its own label.
 KEY_INPUT = {
     "÷": "/", "x": "*",
-    "√": "√(", "x^2": "^2", "E": "*10^", "x^y": "^", "root": "root(",
+    "√": "√(", "x^2": "^2", "*10^x": "*10^", "x^y": "^", "root": "root(",
     "exp": "exp(", "ln": "ln(", "log10": "log10(",
     "sin": "sin(", "asin": "asin(", "cos": "cos(", "acos": "acos(",
     "tan": "tan(", "atan": "atan(",
@@ -25,10 +25,8 @@ OPERATORS = {"÷", "x", "-", "+"}
 
 
 class CalculatorWindow:
-    """ToDoCalc: history, entry with live preview and a keypad (only one is open at a time: app.calculator_win)."""
 
     def __init__(self):
-        #self.app = app
         self.window = None
         self.history = None     # tk.Text: past calculations
         self.entry = None       # what you type
@@ -39,35 +37,24 @@ class CalculatorWindow:
         self.key_styles = set() # the Calc.* button styles; a theme change forgets their font
         self.keypad = None
         
-        #self.theme = "japanese_indigo"
-        #tb.theme_use("bootstrap-dark") 
     
     def open(self):
-        #app = self.app
-        
-        #if app.calculator_win is not None and app.calculator_win.winfo_exists():
-        #    app.calculator_win.lift()
-        #    return
-        #app.root.focus_set()
-        #log_action("Calculator opened")
-        #self.window = tk.Toplevel(app.root)
-        calculator_win = self.window
-        self.window = tb.Window(theme="gruvbox-dark")
-        self.window.title("ToDoCalc")
+
+        self.window = tb.Window(theme="groove-light")
+        self.window.title("SimPyCalc")
         
         self.window.iconbitmap(resource_path("simpycalc_icon.ico"))
         
         self.build()
         self.fit_minsize()
-        #app.register_text_refresher(self.window, self.refresh)
         self.window.protocol("WM_DELETE_WINDOW", self.quit_app)
+        color_titlebar(self.window)
         self.window.mainloop()
 
     def build(self):
         """History, entry, preview and keypad, top to bottom."""
-        #app = self.app
         
-        # --- HISTORY---
+        # history
         history_frame = tb.Frame(self.window)
         history_frame.pack(fill="both", expand=True, padx=10, pady=(10,0))
         
@@ -79,7 +66,7 @@ class CalculatorWindow:
         scrollbar.configure(command=self.history.yview)
         self.history.configure(state="disabled", highlightthickness=0, padx=14, pady=10)
 
-        # --- ENTRY for calculations ---
+        # entry for calculations
         self.text_var = tk.StringVar()
         self.entry = tb.Entry(self.window, textvariable=self.text_var)
         self.entry.pack(fill="x", pady=10, padx=10)
@@ -87,11 +74,11 @@ class CalculatorWindow:
         self.entry.bind("<Return>", self.calculate)
         
         self.entry.focus_set()
-        # --- PREVIEW---
+        # preview stuff
         self.preview = tb.Label(self.window, bootstyle="primary")
         self.preview.pack(anchor="w", padx=14, pady=(2, 10))
-        #--- keypad ---
-        self.keypad = tb.Frame(self.window)#, style="Keypad.TFrame", relief="solid", borderwidth=1, padding=4)
+        # keypad
+        self.keypad = tb.Frame(self.window)
         self.keypad.pack(fill="x", padx=10, pady=(0, 10), side="bottom")
 
         for r, row in enumerate(KEYS):
@@ -108,42 +95,39 @@ class CalculatorWindow:
             self.keypad.grid_columnconfigure(c, weight=1, uniform="keys")
 
         self.apply_styles()
-        
 
     def apply_styles(self):
-        """Keypad font and readable colours for any theme (again after a theme change).
+        """Colour the keys and the history so they stay readable in any theme.
 
-        The themes pick their colours for the main window, so a key's own colour isn't always
-        readable: an outlined key gets the theme's text colour and a quiet border, and a filled
-        key gets white or near-black text, whichever stands out better from the key.
+        Outlined keys get the theme's text colour and a soft border. Filled keys get white
+        or near-black text, whichever stands out better. Run this again if the theme changes.
         """
         style, colors = self.window.style, self.window.style.colors
-        edge = blend(colors.fg, colors.bg, 0.55)          # between the text and the background
+        edge = blend(colors.fg, colors.bg, 0.55)          # a soft border, between text and background
         for name in self.key_styles:                      # e.g. "Calc.primary.Outline.TButton"
-            style.configure(name)
             if ".Outline." in name:
                 style.configure(name, foreground=colors.fg, bordercolor=edge, darkcolor=edge, lightcolor=edge)
             else:
-                color_name = name.split(".")[1]           # "primary", "secondary" or "success"
-                color = colors.get(color_name)
-                if color is not None:
-                    style.configure(name, foreground=readable_text(color))
-        panel = blend(colors.bg, colors.fg, 0.06)
+                color = colors.get(name.split(".")[1])    # "primary" or "danger"
+                style.configure(name, foreground=readable_text(color))
+
+        panel = blend(colors.bg, colors.fg, 0.06)         # history: just a shade off the background
         self.history.configure(background=panel, foreground=colors.fg,
                             highlightthickness=2, highlightbackground=edge, highlightcolor=edge)
-        #style.configure("Keypad.TFrame", bordercolor=edge) 
         self.history.tag_configure("result", foreground=colors.success)
         self.history.tag_configure("error", foreground=colors.danger)
+
 
     def fit_minsize(self):
         """The smallest window that still fits everything."""
         self.window.update_idletasks()
         self.window.minsize(self.window.winfo_reqwidth(), self.window.winfo_reqheight())
 
-    def refresh(self):
-        """After a theme, font or language change."""
-        self.apply_styles()
-        self.fit_minsize()
+
+#    def refresh(self):
+#        """After a theme, font or language change."""
+#        self.apply_styles()
+#        self.fit_minsize()
 
 
     def key_style(self, key):
@@ -181,18 +165,17 @@ class CalculatorWindow:
 
         if not text:
             return  
-        
         try:
             exact, approx = simpycalc_engine.calculate(text, self.ans)
-        except Exception:
-            #self.preview.configure(text="Error")
+        except Exception as error:
+            message = "Undefined" if isinstance(error, ZeroDivisionError) else "Error"
             self.history.configure(state="normal")
             self.history.insert("end", f"{text}\n")
-            self.history.insert("end", "= Error\n\n", "error")
+            self.history.insert("end", f"= {message}\n\n", "error")
             self.history.configure(state="disabled")
             self.history.see("end")
             return
-
+        
         if not isinstance(exact, list):      # an equation gives a list of solutions: not a good ans
             self.ans = exact
         self.past.append(text)
@@ -200,7 +183,6 @@ class CalculatorWindow:
         if isinstance(exact, list) or (exact.is_Integer and abs(exact) < 10**30):
             result = f"= {exact}"
         else:
-            #result = f"= {exact} ≈ {approx}"
             result = f"= {approx}"
 
         self.history.configure(state="normal")
@@ -212,8 +194,6 @@ class CalculatorWindow:
         self.entry.delete(0, "end")
         self.preview.configure(text="")
 
-        
-
 
     def update_preview(self, *args):
         """Show the approximate result while typing; show nothing if the text isn't valid yet."""
@@ -223,20 +203,18 @@ class CalculatorWindow:
             return
         try:
             exact, approx = simpycalc_engine.calculate(text, self.ans)
+        except ZeroDivisionError:
+            self.preview.configure(text="Undefined", bootstyle="danger")
+            return
         except Exception:
-
-            self.preview.configure(text="Syntax error", bootstyle="primary")
-            
+            self.preview.configure(text="Syntax error", bootstyle="danger")
             return
                                     #f"≈ {approx}"
         self.preview.configure(text=f"= {approx}", bootstyle="primary")
 
     def quit_app(self):
         self.window.destroy()
-        
-    
 
-    
 
 if __name__ == "__main__":
     calc = CalculatorWindow()

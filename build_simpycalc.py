@@ -13,11 +13,11 @@ def package_app():
         "--clean",
         "--noupx",
         "--noconfirm",
-        "--onedir",
+        "--onefile",
         "--windowed",
         f"--icon={PROJECT_DIR / 'assets' / 'simpycalc_icon.ico'}",
         f"--add-data={PROJECT_DIR / 'assets'}:assets",
-        "--name=SimpyCalc",
+        "--name=SimPyCalc",
         f"--distpath={PROJECT_DIR / 'dist'}",
         f"--workpath={PROJECT_DIR / 'build'}",
         f"--specpath={PROJECT_DIR}",
@@ -30,4 +30,4 @@ def package_app():
 if __name__ == "__main__":
     print("Starting PyInstaller...", flush=True)
     package_app()
-    print(f"Done: {PROJECT_DIR / 'dist' / 'SimpyCalc' / 'SimpyCalc.exe'}", flush=True)
+    print(f"Done: {PROJECT_DIR / 'dist' / 'SimPyCalc' / 'SimPyCalc.exe'}", flush=True)

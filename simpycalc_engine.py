@@ -113,10 +113,12 @@ def calculate(text, ans=0):
         solutions = sp.solve(sp.Eq(parse(left, ans), parse(right, ans)))
         return solutions, [sp.N(s) for s in solutions]
     exact = parse(text, ans)
+    if exact.has(sp.zoo, sp.nan):   # 1/0, tan(π/2), 0/0
+        raise ZeroDivisionError("Undefined")
     return exact, sp.N(exact)
 
 
 if __name__ == "__main__":
     # Try it in the terminal: python simpycalc_engine.py
     while True:
-        print(calculate(input("> ")))
+        print(calculate(input("> ")))
