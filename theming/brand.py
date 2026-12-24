@@ -9,8 +9,20 @@
 #     app = ttk.App(theme="retro-light")
 
 import ttkbootstrap as ttk
+class ExactTheme(ttk.Theme):
+    """A theme that shows its accent colors exactly as written."""
 
-ttk.Theme(
+    def _definition(self, mode):
+        definition = super()._definition(mode)
+        if definition is not None:
+            for role in ("primary", "secondary", "success", "info", "warning", "danger"):
+                color = getattr(self, role)
+                if color:
+                    ramp_color = type(definition.colors.primary)
+                    setattr(definition.colors, role, ramp_color(color))
+        return definition
+
+ExactTheme(
     name="retro",
     primary="#a3a3a3", secondary="#adb5bd",
     success="#a3a3a3", info="#a6a6a6",
@@ -19,7 +31,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="iosstyle",
     primary="#f39c12", secondary="#f39c12",
     success="#f39c12", info="#444444",
@@ -28,7 +40,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="pinktulip",
     primary="#ffd5f5", secondary="#222828",
     success="#ffd5f5", info="#ffffff",
@@ -37,7 +49,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="pinktulip2",
     primary="#ff80c0", secondary="#6e3f63",
     success="#ff80c0", info="#ffffff",
@@ -46,7 +58,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="minty",
     primary="#b98a44", secondary="#f3969a",
     success="#b98a44", info="#caa671",
@@ -55,7 +67,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="redrevolution",
     primary="#868686", secondary="#aaaaaa",
     success="#868686", info="#000000",
@@ -64,7 +76,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="superhero",
     primary="#4c9be8", secondary="#4e5d6c",
     success="#5bc0de", info="#5bc0de",
@@ -73,7 +85,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="vapor",
     primary="#6e40c0", secondary="#ea38b8",
     success="#1da2f2", info="#ffffff",
@@ -82,7 +94,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="morph",
     primary="#378dfc", secondary="#aaaaaa",
     success="#5b62f4", info="#d50000",
@@ -91,7 +103,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="cosmo",
     primary="#c6b700", secondary="#7E8081",
     success="#c6b700", info="#c6b700",
@@ -100,7 +112,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="pulse",
     primary="#593196", secondary="#69676E",
     success="#13b955", info="#009cdc",
@@ -109,7 +121,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="greengoblin",
     primary="#f39c12", secondary="#95a5a6",
     success="#f39c12", info="#f39c12",
@@ -118,7 +130,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="darkly",
     primary="#375a7f", secondary="#444444",
     success="#375a7f", info="#2f2f2f",
@@ -127,7 +139,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="blueterminal",
     primary="#c0c0c0", secondary="#ffff55",
     success="#55ff55", info="#ffff55",
@@ -136,7 +148,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="bedrock",
     primary="#8d8d8d", secondary="#3a3a3a",
     success="#8d8d8d", info="#8d8d8d",
@@ -145,7 +157,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="carrot",
     primary="#02b875", secondary="#3a3a3a",
     success="#02b875", info="#6d430a",
@@ -154,7 +166,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="banana",
     primary="#8e570d", secondary="#8e570d",
     success="#8e570d", info="#ffffff",
@@ -163,7 +175,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="lightsapphire",
     primary="#0080ff", secondary="#0080ff",
     success="#0080ff", info="#2b00d5",
@@ -172,7 +184,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="lightemerald",
     primary="#008000", secondary="#008000",
     success="#008000", info="#008000",
@@ -181,7 +193,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="darksapphire",
     primary="#0080ff", secondary="#0080ff",
     success="#0080ff", info="#0080ff",
@@ -190,7 +202,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="darkemerald",
     primary="#008000", secondary="#008000",
     success="#008000", info="#008000",
@@ -199,7 +211,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="bubs",
     primary="#e40061", secondary="#1079af",
     success="#1079af", info="#1079af",
@@ -208,7 +220,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="flatly",
     primary="#2c3e50", secondary="#95a5a6",
     success="#2c3e50", info="#e2e2e2",
@@ -217,7 +229,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="cyborg",
     primary="#2a9fd6", secondary="#555555",
     success="#2a9fd6", info="#9933cc",
@@ -226,7 +238,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="solar",
     primary="#bc951a", secondary="#94a2a4",
     success="#3f98d7", info="#d95092",
@@ -235,7 +247,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="royalblue",
     primary="#a98e5c", secondary="#a98e5c",
     success="#a98e5c", info="#806a44",
@@ -244,7 +256,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="electricpurple",
     primary="#fff9eb", secondary="#444444",
     success="#fff9eb", info="#e74c3c",
@@ -253,7 +265,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="beige",
     primary="#3c280d", secondary="#343a40",
     success="#3c280d", info="#ae7046",
@@ -262,7 +274,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="remix",
     primary="#8a00c4", secondary="#530077",
     success="#8a00c4", info="#000000",
@@ -271,7 +283,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="whiteonblack",
     primary="#ffffff", secondary="#eeeeee",
     success="#ffffff", info="#2f2f2f",
@@ -280,7 +292,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="blackonwhite",
     primary="#383838", secondary="#383838",
     success="#383838", info="#838383",
@@ -289,7 +301,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="rebelwerks",
     primary="#363636", secondary="#f8f8f8",
     success="#363636", info="#ffe135",
@@ -298,7 +310,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="darkcyan",
     primary="#00c6c6", secondary="#00c6c6",
     success="#00c6c6", info="#ffffff",
@@ -307,7 +319,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="windows95",
     primary="#000080", secondary="#4a4a4a",
     success="#007a00", info="#000080",
@@ -316,7 +328,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="expensetracker",
     primary="#00d500", secondary="#ff3c3c",
     success="#375a7f", info="#fe9677",
@@ -325,7 +337,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="expensetrackerlight",
     primary="#4582ec", secondary="#adb5bd",
     success="#02b875", info="#000000",
@@ -334,7 +346,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="expensetrackerdark",
     primary="#2a9fd6", secondary="#555555",
     success="#02b875", info="#ffffff",
@@ -343,7 +355,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="halloween",
     primary="#ea7500", secondary="#555555",
     success="#ea7500", info="#9933cc",
@@ -352,7 +364,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="lightamethyst",
     primary="#8000ff", secondary="#21de25",
     success="#8000ff", info="#8000ff",
@@ -361,7 +373,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="darkamethyst",
     primary="#8000ff", secondary="#555555",
     success="#8000ff", info="#ab57ff",
@@ -370,7 +382,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="lightbee",
     primary="#f2f200", secondary="#383838",
     success="#f2f200", info="#bfbf00",
@@ -379,7 +391,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="christmas",
     primary="#008000", secondary="#aaaaaa",
     success="#008000", info="#f8b647",
@@ -388,7 +400,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="koicha",
     primary="#95ca41", secondary="#95a5a6",
     success="#95ca41", info="#e2e2e2",
@@ -397,7 +409,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="kiln",
     primary="#ac5835", secondary="#6f6259",
     success="#62804e", info="#c99a4b",
@@ -406,7 +418,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="groove",
     primary="#1ed760", secondary="#b3b3b3",
     success="#1ed760", info="#b3b3b3",
@@ -415,7 +427,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="linen",
     primary="#4c618a", secondary="#676156",
     success="#4d6939", info="#8a5a2b",
@@ -424,7 +436,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="matcha",
     primary="#557136", secondary="#6d685d",
     success="#527231", info="#6b5a3e",
@@ -433,7 +445,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="tangerinedusk",
     primary="#f64e01", secondary="#978777",
     success="#3f9a52", info="#8a5a3a",
@@ -442,7 +454,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="nocturne",
     primary="#cda452", secondary="#b1a6b7",
     success="#97b371", info="#d7a6ae",
@@ -451,7 +463,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="fjord",
     primary="#497656", secondary="#636d78",
     success="#497656", info="#abb4bc",
@@ -460,7 +472,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="velvet",
     primary="#b64461", secondary="#816472",
     success="#5d7341", info="#dea3ad",
@@ -469,7 +481,7 @@ ttk.Theme(
     # light=dict(background=..., foreground=...),  # 1.x theme was dark-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="phthalo",
     primary="#123f31", secondary="#5e6861",
     success="#2b7248", info="#396a8a",
@@ -478,7 +490,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="sundown",
     primary="#a83e2b", secondary="#6b5b77",
     success="#5a6627", info="#925031",
@@ -487,7 +499,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="butter",
     primary="#5a3a24", secondary="#6d6049",
     success="#456b33", info="#85572a",
@@ -496,7 +508,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="persimmon",
     primary="#f38452", secondary="#b199c7",
     success="#98ab31", info="#dc8e75",
@@ -505,7 +517,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="chartreuse",
     primary="#aed119", secondary="#c9bdea",
     success="#aed119", info="#dec267",
@@ -514,7 +526,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="templeos",
     primary="#0000aa", secondary="#aa00aa",
     success="#00aa00", info="#00aaaa",
@@ -523,7 +535,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="lotion",
     primary="#16404d", secondary="#56767f",
     success="#2e6b57", info="#2f6474",
@@ -532,7 +544,7 @@ ttk.Theme(
     # dark=dict(background=..., foreground=...),  # 1.x theme was light-only
 ).register()
 
-ttk.Theme(
+ExactTheme(
     name="japaneseindigo",
     primary="#fafafa", secondary="#a9c6ce",
     success="#b8dcc6", info="#cfe3e8",
